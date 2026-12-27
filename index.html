@@ -725,8 +725,7 @@
       <h1>Ритуалист через Рой:<br/>0 кнопок для урона</h1>
       <p class="hero-lead">
         Пошаговый гайд от 1 уровня в Акте 1 до спидфарма T15 8-mod на скорости 240%+ MS и 260%+ Item Rarity.
-        Без прожима атак и заклинаний: ты просто держишь <strong>Спринт</strong>, а <strong>Процессия Королевы</strong>,
-        <strong>Мрачная форма</strong> и <strong>Поедатель стихий</strong> сами взрывают экран и бесконечно обновляют обереги.
+        Без прожима атак и заклинаний: ты просто держишь <strong>Спринт</strong>, а <strong>Процессия Королевы</strong>, <strong>Мрачная форма</strong>, <strong>Ночная чешуя</strong> и <strong>Вертекс (Equipment)</strong> сами взрывают экран и гасят само-стан.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#leveling">Начать прокачку с 1 ур.</a>
@@ -1331,8 +1330,25 @@
     return `https://poe2db.tw/us/${encodeURIComponent(enName.replace(/ /g, '_').replace(/'/g, ''))}`;
   }
 
-  // 1. Core items
+  // 1. Core items (adapted to Dreamcore Gloomswarm Ritualist — Variant 1)
   const CORE_ITEMS = [
+    {
+      core: true,
+      ru: 'Вертекс (СТРОГО Equipment!)',
+      en: 'The Vertex',
+      base: 'Tribal Mask · Шлем (Variant 1 BiS)',
+      price: '~11.9 div',
+      stats: [
+        'СТРОГО версия «Equipment has no Attribute Requirements» (НЕ Skill Gems!)',
+        'Убирает требования к Силе/Ловкости/Инте на ВСЁМ шмоте — надеваем Chernobog’s Pillar и тяжёлое оружие без статов',
+        'Ссылка ниже уже отфильтрована по точному stat_id (explicit.stat_2480151124) — ошибиться невозможно'
+      ],
+      q: {
+        name: 'The Vertex',
+        type: 'Tribal Mask',
+        stats: [{ type: 'and', filters: [{ id: 'explicit.stat_2480151124' }] }]
+      }
+    },
     {
       core: true,
       ru: 'Мрачная форма',
@@ -1340,50 +1356,63 @@
       base: 'Waxed Jacket · Доспех (ур. 11)',
       price: '~0.1 c (копейки)',
       stats: [
-        'При получении удара в спринте создаёт тень и взрывает врагов (Shadow Illusion)',
+        'При получении само-удара в спринте мгновенно взрывает врагов через Shadow Illusion',
         '(100–150)% увеличение уклонения и энергощита, враги рядом ослеплены',
-        'Удваивает уклонение во время спринта — идеальный кор-доспех билда'
+        'Удваивает уклонение во время спринта — незаменимое ядро билда'
       ],
       q: { name: 'Gloomform', type: 'Waxed Jacket' }
     },
     {
       core: true,
-      ru: 'Поедатель стихий',
+      ru: 'Ночная чешуя',
+      en: 'Nightscale',
+      base: 'Gloves · Перчатки (Siren’s Scales)',
+      price: '~0.1 c (копейки)',
+      stats: [
+        'Даёт навык Siren’s Scales — гасит физ/холод урон от само-ударов Queen’s Procession',
+        'В паре с базовой бронёй полностью нейтрализует накопление само-стана в спринте',
+        'Ключевой защитный слот из гайда Dreamcore (Variant 1)'
+      ],
+      q: { name: 'Nightscale' }
+    },
+    {
+      core: true,
+      ru: 'Павший полёт',
+      en: 'Fellflight',
+      base: 'Stellar Amulet · Амулет',
+      price: '~0.9 c (~0.04 div)',
+      stats: [
+        'Даёт тег Feral, мобильность/ярость в спринте и холодовую синергию (Winter’s Bite)',
+        'Усиливается на +25% от нода Ритуалиста Mystic Attunement',
+        'Отличная связка для заморозки и раскалывания паков на бегу'
+      ],
+      q: { name: 'Fellflight', type: 'Stellar Amulet' }
+    },
+    {
+      core: false,
+      ru: 'Столп Чернобога',
+      en: "Chernobog's Pillar",
+      base: 'Tower Shield · Щит',
+      price: '~3.5 c (~0.14 div)',
+      stats: [
+        'Мощный скейлинг урона от шанса блока + высокая выживаемость',
+        'Благодаря The Vertex (Equipment) надевается вообще без вложений в Силу',
+        'Отлично работает в основном сетапе Weapon Set 1'
+      ],
+      q: { name: "Chernobog's Pillar" }
+    },
+    {
+      core: false,
+      ru: 'Поедатель стихий (бюджет до Вертекса)',
       en: 'Elevore',
-      base: 'Hunter Hood · Шлем (ур. 33)',
+      base: 'Hunter Hood · Шлем (старт)',
       price: '~0.25 c (копейки)',
       stats: [
-        'Use a Random Charm when you Deflect a Hit — авто-прожим оберегов от само-удара',
-        'Charms use no Charges — обереги БЕСКОНЕЧНЫЕ (0 расхода зарядов)',
-        '+(30–50) макс. здоровья за каждый надетый оберег + (20–30) Ловкости'
+        'Альтернативный стартовый шлем до покупки The Vertex (~12 div)',
+        'Use a Random Charm when you Deflect a Hit + Charms use no Charges (бесконечные обереги)',
+        'Позволяет комфортно начать фармить T15 и быстро накопить на Вертекс'
       ],
       q: { name: 'Elevore', type: 'Hunter Hood' }
-    },
-    {
-      core: false,
-      ru: 'Оберег с Guard + иммун к стану/заморозке',
-      en: 'Thawing / Stone / Grounding Charm',
-      base: 'Обереги (3 слота)',
-      price: '1 – 15 c',
-      stats: [
-        'Ищи префикс «Also grants (265–350+) Guard» — Elevore будет обновлять щит Guard постоянно',
-        'Обязательно 1 оберег от Заморозки (Thawing), 1 от Оглушения (Stone) и 1 от Поджога/Шока',
-        'Суффикс на длительность (increased Duration) делает баффы перманентными'
-      ],
-      q: { type: 'Thawing Charm' }
-    },
-    {
-      core: false,
-      ru: 'Находчивость / Охотник за головами',
-      en: 'Ingenuity / Headhunter',
-      base: 'Utility / Heavy Belt · Пояс',
-      price: '0.1 c (Ingenuity) · 330+ div (HH)',
-      stats: [
-        'Бюджет: редкий пояс на 3 слота оберегов + Cooldown Recovery + Life + Res',
-        'Вариант через Ingenuity усиливает 3 кольца Ритуалиста ещё сильнее',
-        'Хай-энд мечта для спидфарма T15 8-mod — Headhunter'
-      ],
-      q: { name: 'Headhunter', type: 'Heavy Belt' }
     }
   ];
 
